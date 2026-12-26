@@ -1,9 +1,8 @@
 # BPOS JMeter Test
 
-This JMeter plan sends three sequential POST requests to `https://b2.binarypos.com/`
-with randomly generated ASCII request bodies of 96 bytes, 1,536 bytes, and 6,144
-bytes. It runs one user for one iteration. Run it only if you are authorized to
-test this host.
+This JMeter plan sends one POST request to `https://b2.binarypos.com/` with a
+randomly generated 1,536-byte ASCII request body. It runs one user for one
+iteration. Run it only if you are authorized to test this host.
 
 ## Requirements
 
@@ -25,12 +24,13 @@ their bodies are generated randomly.
 
 ## Run
 
-Run from the repository root so JMeter can find `users.csv`:
+Run from the repository root so JMeter can find `users.csv`. The plan is fixed
+at one user and one iteration; `-Jusers` and `-Jrampup` do not affect it:
 
 ```sh
-jmeter -n -t test.jmx -l results.jtl -j jmeter.log
+jmeter -n -t test.jmx -l results.jtl -j jmeter.log -f -e -o report
 ```
 
-The sample results are written to `results.jtl` and the JMeter log to
-`jmeter.log`; both are ignored by Git. To open the plan in the JMeter GUI, run
-`jmeter -t test.jmx` from the repository root.
+This runs once, writes results to `results.jtl`, the JMeter log to `jmeter.log`,
+and the dashboard to `report/`; these outputs are ignored by Git. To open the
+plan in the JMeter GUI, run `jmeter -t test.jmx` from the repository root.
