@@ -20,7 +20,7 @@ def generate_password(length=16):
 
 def main():
     output_file = "users.csv"
-    num_records = 1000
+    num_records = 10
 
     with open(output_file, "w", newline="", encoding="utf-8") as csvfile:
         writer = csv.writer(csvfile)
